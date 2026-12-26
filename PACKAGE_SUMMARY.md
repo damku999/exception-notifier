@@ -20,7 +20,7 @@ Complete summary of the Laravel Exception Notifier package preparation for `damk
 
 ## ✅ Completed Documentation
 
-All package documentation has been created in `claudedocs/exception-notifier-package/`:
+All package documentation has been created in `docs/`:
 
 ### 1. Core Documentation
 - ✅ **README.md** (1,200+ lines)

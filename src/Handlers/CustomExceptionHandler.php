@@ -163,7 +163,8 @@ class CustomExceptionHandler extends BaseExceptionHandler
     {
         // Check if the view exists and render it
         if (View::exists('exception-notifier::emails.subject')) {
-            return View::make('exception-notifier::emails.subject', compact('exception'))->render();
+            // A subject is a single header line.
+            return trim(preg_replace('/\s+/', ' ', View::make('exception-notifier::emails.subject', compact('exception'))->render()));
         }
 
         // Fallback to default subject line if view does not exist

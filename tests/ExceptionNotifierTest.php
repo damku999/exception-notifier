@@ -6,6 +6,7 @@ use AdaptItDarshan\ExceptionNotifier\Handlers\CustomExceptionHandler;
 use AdaptItDarshan\ExceptionNotifier\Mail\ExceptionOccurred;
 use AdaptItDarshan\ExceptionNotifier\Providers\ExceptionNotifierServiceProvider;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Mail\MailManager;
 use Illuminate\Support\Facades\Mail;
 use InvalidArgumentException;
 use Orchestra\Testbench\TestCase;
@@ -139,6 +140,9 @@ class ExceptionNotifierTest extends TestCase
 
     public function test_the_email_contains_the_exception_details(): void
     {
+        // The mail fake cannot render on Laravel 8 and 9
+        Mail::swap(new MailManager($this->app));
+
         $html = (new ExceptionOccurred(new RuntimeException('boom'), 'Subject'))->render();
 
         $this->assertStringContainsString('boom', $html);

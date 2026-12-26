@@ -2,7 +2,8 @@
 <phpunit bootstrap="vendor/autoload.php" colors="true">
     <testsuites>
         <testsuite name="Exception Notifier">
-            <directory>tests</directory>
+            <file>tests/ExceptionNotifierTest.php</file>
+            <directory>tests/Compatibility</directory>
         </testsuite>
     </testsuites>
 </phpunit>

@@ -23,7 +23,7 @@ All documentation and configuration files are complete and verified.
 
 ### 📚 Complete Documentation (11 files)
 
-**Location:** `claudedocs/exception-notifier-package/`
+**Location:** `docs/`
 
 1. **README.md** (1,200+ lines) - Complete package overview
 2. **CHANGELOG.md** (300+ lines) - v2.0.0 release notes + upgrade path
@@ -100,7 +100,7 @@ All documentation and configuration files are complete and verified.
 4. **Push to GitHub**
    - Clone repository: `https://github.com/damku999/exception-notifier`
    - Create v2.0 branch
-   - Copy all files from `claudedocs/exception-notifier-package/`
+   - Copy all files from `docs/`
    - Commit and push
 
 5. **Tag release**

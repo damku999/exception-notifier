@@ -13,7 +13,7 @@ Quick reference for deploying exception-notifier v2.0.0 to GitHub and Packagist.
 
 ## ✅ What's Ready
 
-All documentation has been prepared in `claudedocs/exception-notifier-package/`:
+All documentation has been prepared in `docs/`:
 
 1. ✅ **README.md** - Complete package overview with v2.0 highlights
 2. ✅ **CHANGELOG.md** - v2.0.0 release notes + v1.0.1 history + breaking changes
@@ -94,7 +94,7 @@ cd exception-notifier
 # Create v2.0 branch
 git checkout -b v2.0-laravel-12
 
-# Copy all prepared files from claudedocs/exception-notifier-package/
+# Copy all prepared files from docs/
 # Copy extracted source code (with namespace updates)
 
 # Commit changes
