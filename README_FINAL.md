@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Laravel Exception Notifier v2.0.0 - Final Package
 
 **Author:** Darshan Baraiya

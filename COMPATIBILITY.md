@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Version Compatibility & Requirements
 
 Complete compatibility matrix and version support guide for Laravel Exception Notifier.

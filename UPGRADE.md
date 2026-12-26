@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Upgrade Guide: v1.x → v2.0
 
 Complete guide for upgrading from exception-notifier v1.x to v2.0 with Laravel 12 support.

@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Laravel Exception Notifier - Package Structure
 
 Complete directory structure and file organization for the `damku999/exception-notifier` package.

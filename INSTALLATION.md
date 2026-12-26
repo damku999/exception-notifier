@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Installation Guide
 
 Complete step-by-step installation guide for Laravel Exception Notifier.

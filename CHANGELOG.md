@@ -2,7 +2,7 @@
 
 All notable changes to `exception-notifier` will be documented in this file.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-27
 
 ### Added
 - Rate limiting: at most 10 emails an hour for the same exception (`max_emails_per_hour`, `0` turns it off).
