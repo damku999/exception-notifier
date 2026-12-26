@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Deployment Guide for v2.0.0
 
 Quick reference for deploying exception-notifier v2.0.0 to GitHub and Packagist.

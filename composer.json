@@ -1,6 +1,6 @@
 {
     "name": "adaptit-darshan/exception-notifier",
-    "description": "Production-ready exception notification system for Laravel 8-13 with intelligent rate limiting, critical exception handling, and customizable email templates. Supports Laravel 8, 9, 10, 11, 12, and 13.",
+    "description": "Email alerts for Laravel exceptions, with rate limiting, crawler and exception-type filtering, and customizable templates.",
     "keywords": [
         "laravel",
         "exception",
@@ -58,7 +58,7 @@
         }
     },
     "scripts": {
-        "test": "vendor/bin/pest",
+        "test": "vendor/bin/phpunit",
         "test:coverage": "vendor/bin/pest --coverage",
         "lint": "vendor/bin/pint",
         "analyse": "vendor/bin/phpstan analyse",

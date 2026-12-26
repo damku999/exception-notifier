@@ -1,3 +1,5 @@
+> **Note:** This document describes a planned version 2.0 that has not been released. For the current version, see [README.md](README.md).
+
 # Laravel Exception Notifier - Package Summary & Next Steps
 
 Complete summary of the Laravel Exception Notifier package preparation for `damku999/exception-notifier` repository.

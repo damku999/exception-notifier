@@ -1,13 +1,13 @@
 # Exception Notifier
 
-Replaces the Laravel exception handler with one that also emails each reported exception.
+Emails you when your Laravel app throws an exception, with rate limiting and filters.
 
 [![Version](https://img.shields.io/packagist/v/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
 [![Downloads](https://img.shields.io/packagist/dt/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
 ![Laravel](https://img.shields.io/badge/Laravel-8%20to%2013-ff2d20?style=flat-square)
 ![PHP](https://img.shields.io/badge/PHP-%5E7.4%7C%5E8.0-777bb4?style=flat-square)
 
-**Interactive guide:** open [`docs/index.html`](docs/index.html) in a browser, pick your Laravel version and copy the matching steps.
+**[Open the interactive guide](https://damku999.github.io/exception-notifier/)** to pick your Laravel version and copy the matching steps.
 
 ![The notification email](docs/email.png)
 
@@ -22,7 +22,7 @@ Replaces the Laravel exception handler with one that also emails each reported e
 | 9 | 8.0 to 8.2 | Tested on PHP 8.0 |
 | 8 | 7.3 to 8.1 | Tested on PHP 7.4 |
 
-Package PHP requirement: `^7.4|^8.0`. One end-to-end test (report an exception, receive the email) passes on every version marked as tested.
+Package PHP requirement: `^7.4|^8.0`. The package tests pass on every version marked as tested.
 
 ## Setup
 
@@ -34,7 +34,7 @@ composer require adaptit-darshan/exception-notifier
 
 ### 2. Publish the config
 
-**This step is required.** The package has no recipient until the config file exists.
+Optional from 1.3. On 1.2 and older this step is required.
 
 ```bash
 php artisan vendor:publish --provider="AdaptItDarshan\ExceptionNotifier\Providers\ExceptionNotifierServiceProvider" --tag=config
@@ -42,7 +42,7 @@ php artisan vendor:publish --provider="AdaptItDarshan\ExceptionNotifier\Provider
 
 ### 3. Set the recipient
 
-For several people, set `email` to an array in `config/exception-notifier.php`.
+Separate several addresses with commas (1.3 and newer). No email is sent until you set this.
 
 ```env
 EXCEPTION_NOTIFIER_EMAIL=dev@example.com
@@ -64,6 +64,31 @@ Nothing is ignored by default, so failed form validation and 404 pages send emai
 ## Usage
 
 <details>
+<summary><strong>Change the email limit</strong></summary>
+
+From 1.3, the same exception sends at most 10 emails an hour. `0` turns the limit off.
+
+```env
+EXCEPTION_NOTIFIER_MAX_PER_HOUR=10
+```
+
+</details>
+
+<details>
+<summary><strong>Email only some exceptions</strong></summary>
+
+The default is `*`, which means all of them. Releases before 1.3 ignore this list.
+
+```php
+// config/exception-notifier.php
+'capture' => [
+    Illuminate\Database\QueryException::class,
+],
+```
+
+</details>
+
+<details>
 <summary><strong>Change the email</strong></summary>
 
 The views are copied to `resources/views/vendor/exception-notifier`.
@@ -78,8 +103,8 @@ php artisan vendor:publish --provider="AdaptItDarshan\ExceptionNotifier\Provider
 
 - You do not need to change `bootstrap/app.php` or `Handler.php`. The service provider registers the handler.
 - If your app has a custom `App\Exceptions\Handler`, this package replaces it.
-- Emails are sent during the request, and there is no rate limit. A busy failing page sends one email per hit.
-- If the mail server is down, the mail error is thrown before the original exception is logged.
+- Two exceptions count as the same when their class, file and line match. The counters use your default cache store. Releases before 1.3 have no rate limit.
+- Emails are sent during the request. If sending fails, both the mail error and the original exception are logged.
 - Requests from the crawlers listed in `ignored_bots` never send an email.
 
 ## About WebMonks Technologies
