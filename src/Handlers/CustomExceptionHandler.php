@@ -2,6 +2,7 @@
 namespace AdaptItDarshan\ExceptionNotifier\Handlers;
 
 use Illuminate\Foundation\Exceptions\Handler as BaseExceptionHandler;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Throwable;
@@ -16,8 +17,12 @@ class CustomExceptionHandler extends BaseExceptionHandler
      */
     public function report(Throwable $e)
     {
-        // Call your function to handle the exception
-        $this->sendExceptionEmail($e);
+        try {
+            $this->sendExceptionEmail($e);
+        } catch (Throwable $mailException) {
+            // A mail failure must not hide the original exception, so only log it
+            parent::report($mailException);
+        }
 
         // Call the parent method to ensure default logging still occurs
         parent::report($e);
@@ -90,15 +95,64 @@ class CustomExceptionHandler extends BaseExceptionHandler
         if ($this->isExceptionFromBot()) {
             return;
         }
-        if ($this->isIgnoredException($exception)) {
+        if ($this->isIgnoredException($exception) || ! $this->shouldReport($exception)) {
             return;
         }
+
+        $recipients = $this->recipients();
+
+        if ($recipients === [] || $this->isRateLimited($exception)) {
+            return;
+        }
+
         // Generate the subject line
         $subjectLine = $this->convertExceptionToString($exception);
-        Mail::to(config('exception-notifier.email'))->send(
+        Mail::to($recipients)->send(
             new \AdaptItDarshan\ExceptionNotifier\Mail\ExceptionOccurred($exception, $subjectLine)
         );
     }
+
+    /**
+     * Get the email addresses to notify.
+     *
+     * @return array
+     */
+    private function recipients()
+    {
+        $emails = config('exception-notifier.email');
+
+        if (is_string($emails)) {
+            $emails = explode(',', $emails);
+        }
+
+        return array_values(array_filter(array_map('trim', (array) $emails)));
+    }
+
+    /**
+     * Determine if this exception has already used up its emails for the hour.
+     *
+     * @return boolean
+     */
+    private function isRateLimited(Throwable $exception)
+    {
+        $max = (int) config('exception-notifier.max_emails_per_hour', 10);
+
+        if ($max <= 0) {
+            return false;
+        }
+
+        $key = 'exception-notifier:'.sha1(get_class($exception).'|'.$exception->getFile().'|'.$exception->getLine());
+
+        try {
+            Cache::add($key, 0, 3600);
+
+            return Cache::increment($key) > $max;
+        } catch (Throwable $cacheException) {
+            // Send the alert if the cache is down
+            return false;
+        }
+    }
+
     /**
      * Create a string for the given exception.
      *

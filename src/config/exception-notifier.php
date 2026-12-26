@@ -6,11 +6,25 @@ return [
     | Error email recipients
     |--------------------------------------------------------------------------
     |
-    | Email stack traces to these addresses.
+    | Email stack traces to these addresses. Use an array, or a comma-separated
+    | string. No emails are sent while this is empty.
     |
      */
 
-    'email' => env('EXCEPTION_NOTIFIER_EMAIL', ['hello@localhost.com']),
+    'email' => env('EXCEPTION_NOTIFIER_EMAIL'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rate limit
+    |--------------------------------------------------------------------------
+    |
+    | How many emails to send per hour for the same exception (same class, file
+    | and line). Use 0 for no limit. Counters are kept in the default cache.
+    |
+     */
+
+    'max_emails_per_hour' => env('EXCEPTION_NOTIFIER_MAX_PER_HOUR', 10),
+
     /*
      * The subject line of the exception email.
      *
@@ -55,7 +69,7 @@ return [
     | Ignore Crawler Bots
     |--------------------------------------------------------------------------
     |
-    | For which bots should we NOT send error emails?``
+    | For which bots should we NOT send error emails?
     |
      */
     'ignored_bots' => [

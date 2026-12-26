@@ -2,7 +2,26 @@
 
 All notable changes to `exception-notifier` will be documented in this file.
 
-## [2.0.0] - 2025-11-18
+## [Unreleased]
+
+### Added
+- Rate limiting: at most 10 emails an hour for the same exception (`max_emails_per_hour`, `0` turns it off).
+- `EXCEPTION_NOTIFIER_EMAIL` accepts several addresses separated by commas.
+- A test suite.
+
+### Changed
+- No email is sent until a recipient is set. The placeholder `hello@localhost.com` is gone.
+- The default config is loaded even when it has not been published.
+
+### Fixed
+- The `capture` list now decides which exceptions are emailed. It was ignored before.
+- A mail failure no longer hides the original exception.
+- The package name, namespace and service provider in `composer.json` match the code and Packagist again.
+- The README describes what the package does.
+
+## [2.0.0] - never released
+
+The entries below describe a planned version that was not published.
 
 ### 🚀 Major Release - Laravel 12+ Support
 

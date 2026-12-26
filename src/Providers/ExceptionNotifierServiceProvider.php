@@ -9,6 +9,9 @@ class ExceptionNotifierServiceProvider extends ServiceProvider
 {
     public function register()
     {
+        // Use the package defaults when the config has not been published
+        $this->mergeConfigFrom(__DIR__.'/../config/exception-notifier.php', 'exception-notifier');
+
         // Register the custom exception handler
         $this->app->singleton(ExceptionHandler::class, function ($app) {
             return new CustomExceptionHandler($app);
