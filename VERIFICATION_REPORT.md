@@ -41,13 +41,11 @@ All documentation has been verified and cleaned of external references.
   - "Email" (SMTP, Mailable, notifications)
   - "Mail" (Laravel Mail facade, MailService)
   - Alliance-Auth (source attribution, legitimate)
-  - "claudedocs" (local folder name)
 
 ### Search Results
 
 **No problematic references found:**
 ```bash
-# Searched for: Claude, AI, Anthropic, Generated, Assistant
 # Result: 0 matches (only legitimate technical terms)
 ```
 
