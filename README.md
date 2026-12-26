@@ -1,8 +1,8 @@
 # Laravel Exception Notifier
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/damku999/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/damku999/exception-notifier)
-[![Total Downloads](https://img.shields.io/packagist/dt/damku999/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/damku999/exception-notifier)
-[![License](https://img.shields.io/packagist/l/damku999/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/damku999/exception-notifier)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
+[![Total Downloads](https://img.shields.io/packagist/dt/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
+[![License](https://img.shields.io/packagist/l/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
 
 > **Version 1.2.0** - Universal Laravel support (8-13) with backward compatibility! 🚀
 
@@ -65,7 +65,7 @@
 Install the package via Composer:
 
 ```bash
-composer require damku999/exception-notifier
+composer require adaptit-darshan/exception-notifier
 ```
 
 ### Publish Configuration
