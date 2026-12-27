@@ -4,6 +4,7 @@ Emails you when your Laravel app throws an exception, with rate limiting and fil
 
 [![Version](https://img.shields.io/packagist/v/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
 [![Downloads](https://img.shields.io/packagist/dt/adaptit-darshan/exception-notifier.svg?style=flat-square)](https://packagist.org/packages/adaptit-darshan/exception-notifier)
+[![Stars](https://img.shields.io/github/stars/damku999/exception-notifier?style=flat-square&label=stars)](https://github.com/damku999/exception-notifier)
 ![Laravel](https://img.shields.io/badge/Laravel-8%20to%2013-ff2d20?style=flat-square)
 ![PHP](https://img.shields.io/badge/PHP-%5E7.4%7C%5E8.0-777bb4?style=flat-square)
 
